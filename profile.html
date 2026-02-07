@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="八零心声个人中心 - 管理个人资料、查看发布内容、积分记录和互动历史，打造专属的八零后个人空间。">
+    <meta name="keywords" content="八零心声,个人中心,个人资料,积分记录,互动历史,发布内容">
+    <meta name="author" content="八零心声团队">
+    <meta name="robots" content="noindex, follow">
+    <title>个人中心 - 八零心声</title>
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <nav class="main-nav">
+            <div class="logo">
+                <a href="index.html" class="logo-link">
+                    <h1>八零心声</h1>
+                </a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">首页</a></li>
+                <li><a href="selected.html">精选内容</a></li>
+                <li><a href="leaderboard.html">排行榜</a></li>
+                <li><a href="notifications.html" class="notification-link">
+                    消息 <span class="badge">3</span>
+                </a></li>
+                <li><a href="profile.html" class="profile-link active" id="user-profile">
+                    <div class="avatar" id="user-avatar">登</div>
+                    <span id="user-name">登录</span>
+                </a></li>
+            </ul>
+            <button class="post-btn" onclick="window.location.href='post.html'">发布</button>
+        </nav>
+    </header>
+    
+    <main>
+        <div class="profile-container">
+            <div class="profile-header">
+                <div class="user-info">
+                    <div class="avatar large">游客</div>
+                    <div class="user-details">
+                        <h2>游客用户</h2>
+                        <p>注册时间：2026-02-07</p>
+                        <div class="user-stats">
+                            <div class="stat-item">
+                                <span class="stat-value">0</span>
+                                <span class="stat-label">发布</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-value">0</span>
+                                <span class="stat-label">关注</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-value">0</span>
+                                <span class="stat-label">粉丝</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-value">0</span>
+                                <span class="stat-label">积分</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="profile-actions">
+                    <button class="btn edit-btn" onclick="window.location.href='login.html'">登录/注册</button>
+                    <button class="btn settings-btn" onclick="showSettings()">设置</button>
+                </div>
+            </div>
+            
+            <div class="profile-tabs">
+                <button class="tab-btn active" data-tab="posts">我的发布</button>
+                <button class="tab-btn" data-tab="interactions">互动记录</button>
+                <button class="tab-btn" data-tab="points">我的积分</button>
+            </div>
+            
+            <div class="tab-content active" id="posts-tab">
+                <div class="empty-state">
+                    <div class="empty-icon">📝</div>
+                    <h3>还没有发布内容</h3>
+                    <p>登录后可以发布你的第一个故事</p>
+                    <button class="btn" onclick="window.location.href='login.html'">立即登录</button>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="interactions-tab">
+                <div class="interactions-section">
+                    <h3>互动记录</h3>
+                    <div class="interactions-tabs">
+                        <button class="interaction-tab-btn active" data-interaction="likes">收到的点赞</button>
+                        <button class="interaction-tab-btn" data-interaction="comments">收到的回复</button>
+                        <button class="interaction-tab-btn" data-interaction="shares">收到的转发</button>
+                    </div>
+                    
+                    <div class="interaction-content active" id="likes-content">
+                        <div class="empty-state">
+                            <div class="empty-icon">♥</div>
+                            <h3>还没有收到点赞</h3>
+                            <p>登录后发布内容可以获得他人的点赞</p>
+                            <button class="btn" onclick="window.location.href='login.html'">立即登录</button>
+                        </div>
+                    </div>
+                    
+                    <div class="interaction-content" id="comments-content">
+                        <div class="empty-state">
+                            <div class="empty-icon">💬</div>
+                            <h3>还没有收到回复</h3>
+                            <p>登录后发布内容可以获得他人的回复</p>
+                            <button class="btn" onclick="window.location.href='login.html'">立即登录</button>
+                        </div>
+                    </div>
+                    
+                    <div class="interaction-content" id="shares-content">
+                        <div class="empty-state">
+                            <div class="empty-icon">↗</div>
+                            <h3>还没有收到转发</h3>
+                            <p>登录后发布内容可以被他人转发</p>
+                            <button class="btn" onclick="window.location.href='login.html'">立即登录</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="points-tab">
+                <div class="points-section">
+                    <h3>积分明细</h3>
+                    <div class="points-summary">
+                        <div class="points-total">
+                            <h4>总积分</h4>
+                            <span class="points-value">0</span>
+                        </div>
+                        <div class="points-ranking">
+                            <h4>排名</h4>
+                            <span class="ranking-value">未上榜</span>
+                        </div>
+                    </div>
+                    <div class="points-history">
+                        <h4>积分历史</h4>
+                        <div class="empty-state">
+                            <div class="empty-icon">📊</div>
+                            <h3>还没有积分记录</h3>
+                            <p>登录后发布内容、获得点赞和评论可以获得积分</p>
+                            <button class="btn" onclick="window.location.href='login.html'">立即登录</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2026 八零心声 | 八零后的专属交流平台</p>
+        </div>
+    </footer>
+    
+    <script src="js/bundle.js"></script>
+</body>
+</html>

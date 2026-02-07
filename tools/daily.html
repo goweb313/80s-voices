@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="日常工具集合，包括单位转换器、计算器、密码生成器等实用工具">
+    <meta name="keywords" content="日常工具,单位转换器,计算器,密码生成器,文本工具">
+    <title>日常工具 - 工具箱</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header>
+        <h1>工具箱 - 免费在线工具集合</h1>
+        <nav>
+            <ul>
+                <li><a href="../index.html">首页</a></li>
+                <li><a href="daily.html">日常工具</a></li>
+                <li><a href="creative.html">创意工具</a></li>
+                <li><a href="study.html">学习工具</a></li>
+                <li><a href="../games/index.html">游戏</a></li>
+                <li><a href="../about.html">关于我们</a></li>
+                <li><a href="../contact.html">联系我们</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <main>
+        <div class="tool-container">
+            <div class="tool-header">
+                <h2>日常工具</h2>
+                <p>实用的日常工具，让生活更便捷</p>
+            </div>
+            
+            <!-- 单位转换器 -->
+            <section class="tool-section" id="converter">
+                <h3>单位转换器</h3>
+                <div class="tool-content">
+                    <div class="form-group">
+                        <label for="converter-type">转换类型</label>
+                        <select id="converter-type">
+                            <option value="length">长度</option>
+                            <option value="weight">重量</option>
+                            <option value="temperature">温度</option>
+                            <option value="time">时间</option>
+                            <option value="volume">体积</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="input-value">输入值</label>
+                        <input type="number" id="input-value" placeholder="请输入数值">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="from-unit">从单位</label>
+                        <select id="from-unit">
+                            <!-- 选项会根据转换类型动态生成 -->
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="to-unit">到单位</label>
+                        <select id="to-unit">
+                            <!-- 选项会根据转换类型动态生成 -->
+                        </select>
+                    </div>
+                    
+                    <button class="btn" onclick="convertUnits()">转换</button>
+                    
+                    <div class="result" id="converter-result">
+                        <h4>转换结果</h4>
+                        <p id="converter-output">请输入数值并点击转换按钮</p>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- 计算器 -->
+            <section class="tool-section" id="calculator">
+                <h3>计算器</h3>
+                <div class="tool-content">
+                    <div class="form-group">
+                        <label for="calculator-type">计算器类型</label>
+                        <select id="calculator-type">
+                            <option value="basic">基础计算器</option>
+                            <option value="bmi">BMI计算器</option>
+                            <option value="percentage">百分比计算器</option>
+                        </select>
+                    </div>
+                    
+                    <!-- 基础计算器 -->
+                    <div id="basic-calculator">
+                        <div class="form-group">
+                            <label for="calc-input">计算表达式</label>
+                            <input type="text" id="calc-input" placeholder="例如: 1+2*3/4-5">
+                        </div>
+                        <button class="btn" onclick="calculateBasic()">计算</button>
+                    </div>
+                    
+                    <!-- BMI计算器 -->
+                    <div id="bmi-calculator" style="display: none;">
+                        <div class="form-group">
+                            <label for="height">身高 (cm)</label>
+                            <input type="number" id="height" placeholder="请输入身高">
+                        </div>
+                        <div class="form-group">
+                            <label for="weight">体重 (kg)</label>
+                            <input type="number" id="weight" placeholder="请输入体重">
+                        </div>
+                        <button class="btn" onclick="calculateBMI()">计算</button>
+                    </div>
+                    
+                    <!-- 百分比计算器 -->
+                    <div id="percentage-calculator" style="display: none;">
+                        <div class="form-group">
+                            <label for="percentage-value">数值</label>
+                            <input type="number" id="percentage-value" placeholder="请输入数值">
+                        </div>
+                        <div class="form-group">
+                            <label for="percentage">百分比 (%)</label>
+                            <input type="number" id="percentage" placeholder="请输入百分比">
+                        </div>
+                        <button class="btn" onclick="calculatePercentage()">计算</button>
+                    </div>
+                    
+                    <div class="result" id="calculator-result">
+                        <h4>计算结果</h4>
+                        <p id="calculator-output">请输入数值并点击计算按钮</p>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- 密码生成器 -->
+            <section class="tool-section" id="password">
+                <h3>密码生成器</h3>
+                <div class="tool-content">
+                    <div class="form-group">
+                        <label for="password-length">密码长度</label>
+                        <input type="number" id="password-length" min="6" max="50" value="12">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>包含选项</label>
+                        <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                            <label><input type="checkbox" id="include-uppercase" checked> 大写字母</label>
+                            <label><input type="checkbox" id="include-lowercase" checked> 小写字母</label>
+                            <label><input type="checkbox" id="include-numbers" checked> 数字</label>
+                            <label><input type="checkbox" id="include-symbols" checked> 特殊字符</label>
+                        </div>
+                    </div>
+                    
+                    <button class="btn" onclick="generatePassword()">生成密码</button>
+                    
+                    <div class="result" id="password-result">
+                        <h4>生成的密码</h4>
+                        <p id="password-output">点击生成密码按钮</p>
+                        <button class="btn" onclick="copyPassword()">复制密码</button>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- 文本工具 -->
+            <section class="tool-section" id="text-tools">
+                <h3>文本工具</h3>
+                <div class="tool-content">
+                    <div class="form-group">
+                        <label for="text-input">输入文本</label>
+                        <textarea id="text-input" rows="5" placeholder="请输入文本"></textarea>
+                    </div>
+                    
+                    <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem;">
+                        <button class="btn" onclick="countCharacters()">字符统计</button>
+                        <button class="btn" onclick="toUpperCase()">转为大写</button>
+                        <button class="btn" onclick="toLowerCase()">转为小写</button>
+                        <button class="btn" onclick="capitalizeFirst()">首字母大写</button>
+                    </div>
+                    
+                    <div class="result" id="text-result">
+                        <h4>结果</h4>
+                        <p id="text-output">请输入文本并选择操作</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+    
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>工具箱</h3>
+                <p>免费在线工具集合，让生活和工作更便捷</p>
+            </div>
+            <div class="footer-section">
+                <h3>工具分类</h3>
+                <ul>
+                    <li><a href="daily.html">日常工具</a></li>
+                    <li><a href="creative.html">创意工具</a></li>
+                    <li><a href="study.html">学习工具</a></li>
+                    <li><a href="../games/index.html">游戏</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>关于我们</h3>
+                <ul>
+                    <li><a href="../about.html">关于我们</a></li>
+                    <li><a href="../contact.html">联系我们</a></li>
+                    <li><a href="../privacy.html">隐私政策</a></li>
+                    <li><a href="../terms.html">使用条款</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 工具箱 - 免费在线工具集合 | 所有工具均为免费使用</p>
+        </div>
+    </footer>
+    
+    <script>
+        // 单位转换器
+        const units = {
+            length: {
+                meter: 1,
+                kilometer: 0.001,
+                centimeter: 100,
+                millimeter: 1000,
+                mile: 0.000621371,
+                foot: 3.28084,
+                inch: 39.3701
+            },
+            weight: {
+                kilogram: 1,
+                gram: 1000,
+                ton: 0.001,
+                pound: 2.20462,
+                ounce: 35.274
+            },
+            temperature: {
+                celsius: (value) => value,
+                fahrenheit: (value) => (value * 9/5) + 32,
+                kelvin: (value) => value + 273.15
+            },
+            time: {
+                second: 1,
+                minute: 1/60,
+                hour: 1/3600,
+                day: 1/86400,
+                week: 1/604800
+            },
+            volume: {
+                liter: 1,
+                milliliter: 1000,
+                cubicMeter: 0.001,
+                gallon: 0.264172,
+                quart: 1.05669,
+                pint: 2.11338,
+                cup: 4.22675
+            }
+        };
+        
+        // 初始化单位转换器
+        function initConverter() {
+            updateUnitOptions();
+            document.getElementById('converter-type').addEventListener('change', updateUnitOptions);
+        }
+        
+        // 更新单位选项
+        function updateUnitOptions() {
+            const type = document.getElementById('converter-type').value;
+            const fromUnit = document.getElementById('from-unit');
+            const toUnit = document.getElementById('to-unit');
+            
+            fromUnit.innerHTML = '';
+            toUnit.innerHTML = '';
+            
+            Object.keys(units[type]).forEach(unit => {
+                const option1 = document.createElement('option');
+                option1.value = unit;
+                option1.textContent = unit;
+                fromUnit.appendChild(option1);
+                
+                const option2 = document.createElement('option');
+                option2.value = unit;
+                option2.textContent = unit;
+                toUnit.appendChild(option2);
+            });
+            
+            // 设置默认值
+            if (type === 'length') {
+                fromUnit.value = 'meter';
+                toUnit.value = 'kilometer';
+            } else if (type === 'weight') {
+                fromUnit.value = 'kilogram';
+                toUnit.value = 'pound';
+            } else if (type === 'temperature') {
+                fromUnit.value = 'celsius';
+                toUnit.value = 'fahrenheit';
+            } else if (type === 'time') {
+                fromUnit.value = 'second';
+                toUnit.value = 'minute';
+            } else if (type === 'volume') {
+                fromUnit.value = 'liter';
+                toUnit.value = 'gallon';
+            }
+        }
+        
+        // 转换单位
+        function convertUnits() {
+            const type = document.getElementById('converter-type').value;
+            const value = parseFloat(document.getElementById('input-value').value);
+            const fromUnit = document.getElementById('from-unit').value;
+            const toUnit = document.getElementById('to-unit').value;
+            
+            if (isNaN(value)) {
+                document.getElementById('converter-output').textContent = '请输入有效的数值';
+                return;
+            }
+            
+            let result;
+            if (type === 'temperature') {
+                // 温度转换需要特殊处理
+                if (fromUnit === 'celsius') {
+                    if (toUnit === 'fahrenheit') {
+                        result = (value * 9/5) + 32;
+                    } else if (toUnit === 'kelvin') {
+                        result = value + 273.15;
+                    } else {
+                        result = value;
+                    }
+                } else if (fromUnit === 'fahrenheit') {
+                    if (toUnit === 'celsius') {
+                        result = (value - 32) * 5/9;
+                    } else if (toUnit === 'kelvin') {
+                        result = (value - 32) * 5/9 + 273.15;
+                    } else {
+                        result = value;
+                    }
+                } else if (fromUnit === 'kelvin') {
+                    if (toUnit === 'celsius') {
+                        result = value - 273.15;
+                    } else if (toUnit === 'fahrenheit') {
+                        result = (value - 273.15) * 9/5 + 32;
+                    } else {
+                        result = value;
+                    }
+                }
+            } else {
+                // 其他单位转换
+                const valueInBaseUnit = value * (1 / units[type][fromUnit]);
+                result = valueInBaseUnit * units[type][toUnit];
+            }
+            
+            document.getElementById('converter-output').textContent = `${value} ${fromUnit} = ${result.toFixed(4)} ${toUnit}`;
+        }
+        
+        // 初始化计算器
+        function initCalculator() {
+            document.getElementById('calculator-type').addEventListener('change', function() {
+                const type = this.value;
+                document.getElementById('basic-calculator').style.display = type === 'basic' ? 'block' : 'none';
+                document.getElementById('bmi-calculator').style.display = type === 'bmi' ? 'block' : 'none';
+                document.getElementById('percentage-calculator').style.display = type === 'percentage' ? 'block' : 'none';
+            });
+        }
+        
+        // 基础计算器
+        function calculateBasic() {
+            const input = document.getElementById('calc-input').value;
+            try {
+                const result = eval(input);
+                document.getElementById('calculator-output').textContent = `结果: ${result}`;
+            } catch (error) {
+                document.getElementById('calculator-output').textContent = '错误: 无效的表达式';
+            }
+        }
+        
+        // BMI计算器
+        function calculateBMI() {
+            const height = parseFloat(document.getElementById('height').value) / 100; // 转换为米
+            const weight = parseFloat(document.getElementById('weight').value);
+            
+            if (isNaN(height) || isNaN(weight) || height <= 0 || weight <= 0) {
+                document.getElementById('calculator-output').textContent = '请输入有效的身高和体重';
+                return;
+            }
+            
+            const bmi = weight / (height * height);
+            let category;
+            
+            if (bmi < 18.5) {
+                category = '偏瘦';
+            } else if (bmi < 24) {
+                category = '正常';
+            } else if (bmi < 28) {
+                category = '超重';
+            } else {
+                category = '肥胖';
+            }
+            
+            document.getElementById('calculator-output').textContent = `BMI: ${bmi.toFixed(2)} (${category})`;
+        }
+        
+        // 百分比计算器
+        function calculatePercentage() {
+            const value = parseFloat(document.getElementById('percentage-value').value);
+            const percentage = parseFloat(document.getElementById('percentage').value);
+            
+            if (isNaN(value) || isNaN(percentage)) {
+                document.getElementById('calculator-output').textContent = '请输入有效的数值';
+                return;
+            }
+            
+            const result = (value * percentage) / 100;
+            document.getElementById('calculator-output').textContent = `${percentage}% of ${value} = ${result}`;
+        }
+        
+        // 生成密码
+        function generatePassword() {
+            const length = parseInt(document.getElementById('password-length').value);
+            const includeUppercase = document.getElementById('include-uppercase').checked;
+            const includeLowercase = document.getElementById('include-lowercase').checked;
+            const includeNumbers = document.getElementById('include-numbers').checked;
+            const includeSymbols = document.getElementById('include-symbols').checked;
+            
+            let charset = '';
+            if (includeUppercase) charset += 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+            if (includeLowercase) charset += 'abcdefghijklmnopqrstuvwxyz';
+            if (includeNumbers) charset += '0123456789';
+            if (includeSymbols) charset += '!@#$%^&*()_+-=[]{}|;:,.<>?';
+            
+            if (charset === '') {
+                document.getElementById('password-output').textContent = '请至少选择一种字符类型';
+                return;
+            }
+            
+            let password = '';
+            for (let i = 0; i < length; i++) {
+                const randomIndex = Math.floor(Math.random() * charset.length);
+                password += charset[randomIndex];
+            }
+            
+            document.getElementById('password-output').textContent = password;
+        }
+        
+        // 复制密码
+        function copyPassword() {
+            const password = document.getElementById('password-output').textContent;
+            navigator.clipboard.writeText(password).then(() => {
+                alert('密码已复制到剪贴板');
+            });
+        }
+        
+        // 字符统计
+        function countCharacters() {
+            const text = document.getElementById('text-input').value;
+            const length = text.length;
+            const words = text.trim() === '' ? 0 : text.trim().split(/\s+/).length;
+            const lines = text.split('\n').length;
+            
+            document.getElementById('text-output').textContent = `字符数: ${length}, 单词数: ${words}, 行数: ${lines}`;
+        }
+        
+        // 转为大写
+        function toUpperCase() {
+            const text = document.getElementById('text-input').value;
+            document.getElementById('text-output').textContent = text.toUpperCase();
+        }
+        
+        // 转为小写
+        function toLowerCase() {
+            const text = document.getElementById('text-input').value;
+            document.getElementById('text-output').textContent = text.toLowerCase();
+        }
+        
+        // 首字母大写
+        function capitalizeFirst() {
+            const text = document.getElementById('text-input').value;
+            const result = text.split(' ').map(word => {
+                return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
+            }).join(' ');
+            document.getElementById('text-output').textContent = result;
+        }
+        
+        // 初始化所有工具
+        window.addEventListener('DOMContentLoaded', function() {
+            initConverter();
+            initCalculator();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="八零心声登录页面 - 支持微信、QQ等社交账号登录，快速加入八零后交流社区。">
+    <meta name="keywords" content="八零心声,登录,微信登录,QQ登录,社交账号登录,八零后社区">
+    <meta name="author" content="八零心声团队">
+    <meta name="robots" content="noindex, follow">
+    <title>登录 - 八零心声</title>
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <a href="index.html" class="logo-link">
+                <h1>八零心声</h1>
+            </a>
+            <p>八零后的专属交流平台</p>
+        </div>
+    </header>
+    
+    <main>
+        <div class="login-container">
+            <div class="login-header">
+                <h2>欢迎来到八零心声</h2>
+                <p>分享你的故事，倾听他人的心声</p>
+            </div>
+            
+            <div class="login-form">
+                <div class="form-tabs">
+                    <button class="tab-btn active" data-tab="login-social">社交账号登录</button>
+                </div>
+                
+                <!-- 社交账号登录 -->
+                <div class="tab-content active" id="login-social-tab">
+                    <div class="social-login">
+                        <button class="social-btn wechat" onclick="loginWithWechat()">
+                            <span class="social-icon">微信</span>
+                            <span>微信登录</span>
+                        </button>
+                        <button class="social-btn qq" onclick="loginWithQQ()">
+                            <span class="social-icon">QQ</span>
+                            <span>QQ登录</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2026 八零心声 | 八零后的专属交流平台</p>
+        </div>
+    </footer>
+    
+    <script src="js/bundle.js"></script>
+</body>
+</html>

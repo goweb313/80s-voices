@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="八零心声论坛 - 消息提醒">
+    <meta name="keywords" content="八零后,论坛,消息,提醒,通知">
+    <title>消息中心 - 八零心声</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <nav class="main-nav">
+            <div class="logo">
+                <a href="index.html" class="logo-link">
+                    <h1>八零心声</h1>
+                </a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">首页</a></li>
+                <li><a href="selected.html">精选内容</a></li>
+                <li><a href="leaderboard.html">排行榜</a></li>
+                <li><a href="notifications.html" class="notification-link active">
+                    消息 <span class="badge">3</span>
+                </a></li>
+                <li><a href="profile.html" class="profile-link" id="user-profile">
+                    <div class="avatar" id="user-avatar">登</div>
+                    <span id="user-name">登录</span>
+                </a></li>
+            </ul>
+            <button class="post-btn" onclick="window.location.href='post.html'">发布</button>
+        </nav>
+    </header>
+    
+    <main>
+        <div class="notification-container">
+            <div class="notification-header">
+                <h2>消息中心</h2>
+                <p>你的社交动态和互动消息</p>
+            </div>
+            
+            <div class="notification-tabs">
+                <button class="tab-btn active" data-tab="all">全部消息</button>
+                <button class="tab-btn" data-tab="likes">点赞消息</button>
+                <button class="tab-btn" data-tab="comments">评论消息</button>
+                <button class="tab-btn" data-tab="shares">转发消息</button>
+            </div>
+            
+            <div class="tab-content active" id="all-tab">
+                <div class="notification-list">
+                    <!-- 点赞消息 -->
+                    <div class="notification-item unread">
+                        <div class="notification-icon like">♥</div>
+                        <div class="notification-content">
+                            <p><span class="user">李四</span> 点赞了你的帖子 <span class="post-title">人到中年，才明白的那些道理</span></p>
+                            <span class="time">5分钟前</span>
+                        </div>
+                        <div class="notification-status unread"></div>
+                    </div>
+                    
+                    <!-- 评论消息 -->
+                    <div class="notification-item unread">
+                        <div class="notification-icon comment">💬</div>
+                        <div class="notification-content">
+                            <p><span class="user">张三</span> 评论了你的帖子 <span class="post-title">还记得当年的小霸王游戏机吗？</span></p>
+                            <p class="comment-content">是啊，那时候的快乐真的很简单！</p>
+                            <span class="time">1小时前</span>
+                        </div>
+                        <div class="notification-status unread"></div>
+                    </div>
+                    
+                    <!-- 转发消息 -->
+                    <div class="notification-item unread">
+                        <div class="notification-icon share">↗</div>
+                        <div class="notification-content">
+                            <p><span class="user">王五</span> 转发了你的帖子 <span class="post-title">那些年我们追过的电视剧</span></p>
+                            <span class="time">2小时前</span>
+                        </div>
+                        <div class="notification-status unread"></div>
+                    </div>
+                    
+                    <!-- 已读消息 -->
+                    <div class="notification-item">
+                        <div class="notification-icon like">♥</div>
+                        <div class="notification-content">
+                            <p><span class="user">赵六</span> 点赞了你的评论</p>
+                            <span class="time">昨天</span>
+                        </div>
+                    </div>
+                    
+                    <div class="notification-item">
+                        <div class="notification-icon comment">💬</div>
+                        <div class="notification-content">
+                            <p><span class="user">孙七</span> 回复了你的评论</p>
+                            <p class="comment-content">我也有同感！</p>
+                            <span class="time">3天前</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="likes-tab">
+                <div class="notification-list">
+                    <!-- 点赞消息 -->
+                    <div class="notification-item unread">
+                        <div class="notification-icon like">♥</div>
+                        <div class="notification-content">
+                            <p><span class="user">李四</span> 点赞了你的帖子 <span class="post-title">人到中年，才明白的那些道理</span></p>
+                            <span class="time">5分钟前</span>
+                        </div>
+                        <div class="notification-status unread"></div>
+                    </div>
+                    
+                    <div class="notification-item">
+                        <div class="notification-icon like">♥</div>
+                        <div class="notification-content">
+                            <p><span class="user">赵六</span> 点赞了你的评论</p>
+                            <span class="time">昨天</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="comments-tab">
+                <div class="notification-list">
+                    <!-- 评论消息 -->
+                    <div class="notification-item unread">
+                        <div class="notification-icon comment">💬</div>
+                        <div class="notification-content">
+                            <p><span class="user">张三</span> 评论了你的帖子 <span class="post-title">还记得当年的小霸王游戏机吗？</span></p>
+                            <p class="comment-content">是啊，那时候的快乐真的很简单！</p>
+                            <span class="time">1小时前</span>
+                        </div>
+                        <div class="notification-status unread"></div>
+                    </div>
+                    
+                    <div class="notification-item">
+                        <div class="notification-icon comment">💬</div>
+                        <div class="notification-content">
+                            <p><span class="user">孙七</span> 回复了你的评论</p>
+                            <p class="comment-content">我也有同感！</p>
+                            <span class="time">3天前</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="shares-tab">
+                <div class="notification-list">
+                    <!-- 转发消息 -->
+                    <div class="notification-item unread">
+                        <div class="notification-icon share">↗</div>
+                        <div class="notification-content">
+                            <p><span class="user">王五</span> 转发了你的帖子 <span class="post-title">那些年我们追过的电视剧</span></p>
+                            <span class="time">2小时前</span>
+                        </div>
+                        <div class="notification-status unread"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>关于八零心声</h3>
+                <p>八零心声是专为八零后打造的交流平台，在这里你可以分享你的故事，倾听他人的心声，找到志同道合的朋友。</p>
+            </div>
+            <div class="footer-section">
+                <h3>快速链接</h3>
+                <ul>
+                    <li><a href="index.html">首页</a></li>
+                    <li><a href="selected.html">精选内容</a></li>
+                    <li><a href="leaderboard.html">排行榜</a></li>
+                    <li><a href="notifications.html">消息中心</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>联系我们</h3>
+                <ul>
+                    <li>邮箱：contact@balingshengsheng.com</li>
+                    <li>微信：balingshengsheng</li>
+                    <li>QQ群：123456789</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 八零心声 | 八零后的专属交流平台</p>
+        </div>
+    </footer>
+    
+    <script src="js/main.js"></script>
+    <script src="js/notification.js"></script>
+</body>
+</html>

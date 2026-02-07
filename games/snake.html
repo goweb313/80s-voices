@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>贪吃蛇 - 我的小游戏网站</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header>
+        <h1>我的小游戏网站</h1>
+        <nav>
+            <ul>
+                <li><a href="../index.html">首页</a></li>
+                <li><a href="#">游戏分类</a></li>
+                <li><a href="#">关于我</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <main>
+        <div class="game-container">
+            <div class="game-header">
+                <h2>贪吃蛇</h2>
+                <p>经典的贪吃蛇游戏，控制蛇头吃食物长大，小心不要撞到墙壁或自己的身体！</p>
+            </div>
+            
+            <canvas id="snakeCanvas" class="game-canvas" width="400" height="400"></canvas>
+            
+            <div class="game-controls">
+                <button class="control-btn" onclick="startGame()">开始游戏</button>
+                <button class="control-btn" onclick="pauseGame()">暂停</button>
+                <button class="control-btn" onclick="resetGame()">重新开始</button>
+            </div>
+            
+            <div class="game-info">
+                <h3>游戏说明</h3>
+                <ul>
+                    <li>使用方向键控制蛇的移动方向</li>
+                    <li>吃到食物后蛇会变长，同时得分增加</li>
+                    <li>撞到墙壁或自己的身体游戏结束</li>
+                    <li>尝试获得更高的分数！</li>
+                </ul>
+                <p><strong>当前分数：</strong><span id="score">0</span></p>
+            </div>
+        </div>
+    </main>
+    
+    <footer>
+        <p>&copy; 2026 我的小游戏网站 | 所有游戏均为个人练习作品</p>
+    </footer>
+    
+    <script src="snake.js"></script>
+</body>
+</html>

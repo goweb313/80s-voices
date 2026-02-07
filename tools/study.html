@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="学习工具集合，包括单词记忆工具、语法检查器、倒计时工具等学习辅助工具">
+    <meta name="keywords" content="学习工具,单词记忆,语法检查,倒计时,学习辅助">
+    <title>学习工具 - 工具箱</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header>
+        <h1>工具箱 - 免费在线工具集合</h1>
+        <nav>
+            <ul>
+                <li><a href="../index.html">首页</a></li>
+                <li><a href="daily.html">日常工具</a></li>
+                <li><a href="creative.html">创意工具</a></li>
+                <li><a href="study.html">学习工具</a></li>
+                <li><a href="../games/index.html">游戏</a></li>
+                <li><a href="../about.html">关于我们</a></li>
+                <li><a href="../contact.html">联系我们</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <main>
+        <div class="tool-container">
+            <div class="tool-header">
+                <h2>学习工具</h2>
+                <p>辅助学习的工具，让学习更高效</p>
+            </div>
+            
+            <!-- 单词记忆工具 -->
+            <section class="tool-section" id="vocabulary">
+                <h3>单词记忆工具</h3>
+                <div class="tool-content">
+                    <div class="form-group">
+                        <label for="vocabulary-level">单词级别</label>
+                        <select id="vocabulary-level">
+                            <option value="basic">基础单词</option>
+                            <option value="intermediate">中级单词</option>
+                            <option value="advanced">高级单词</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="vocabulary-count">单词数量</label>
+                        <input type="number" id="vocabulary-count" min="1" max="50" value="10">
+                    </div>
+                    
+                    <button class="btn" onclick="generateVocabulary()">生成单词</button>
+                    
+                    <div class="result" id="vocabulary-result">
+                        <h4>单词列表</h4>
+                        <ul id="vocabulary-list">
+                            <li>点击生成单词按钮</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- 语法检查器 -->
+            <section class="tool-section" id="grammar-checker">
+                <h3>语法检查器</h3>
+                <div class="tool-content">
+                    <div class="form-group">
+                        <label for="grammar-input">输入文本</label>
+                        <textarea id="grammar-input" rows="5" placeholder="请输入要检查的文本"></textarea>
+                    </div>
+                    
+                    <button class="btn" onclick="checkGrammar()">检查语法</button>
+                    
+                    <div class="result" id="grammar-result">
+                        <h4>检查结果</h4>
+                        <p id="grammar-output">请输入文本并点击检查按钮</p>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- 倒计时工具 -->
+            <section class="tool-section" id="countdown">
+                <h3>倒计时工具</h3>
+                <div class="tool-content">
+                    <div class="form-group">
+                        <label for="countdown-hours">小时</label>
+                        <input type="number" id="countdown-hours" min="0" max="23" value="0">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="countdown-minutes">分钟</label>
+                        <input type="number" id="countdown-minutes" min="0" max="59" value="1">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="countdown-seconds">秒钟</label>
+                        <input type="number" id="countdown-seconds" min="0" max="59" value="0">
+                    </div>
+                    
+                    <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem;">
+                        <button class="btn" onclick="startCountdown()">开始倒计时</button>
+                        <button class="btn" onclick="pauseCountdown()">暂停</button>
+                        <button class="btn" onclick="resetCountdown()">重置</button>
+                    </div>
+                    
+                    <div class="result" id="countdown-result">
+                        <h4>倒计时</h4>
+                        <p id="countdown-timer" style="font-size: 2rem; font-weight: bold; text-align: center;">00:01:00</p>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- 学习计划生成器 -->
+            <section class="tool-section" id="study-plan">
+                <h3>学习计划生成器</h3>
+                <div class="tool-content">
+                    <div class="form-group">
+                        <label for="study-subject">学习科目</label>
+                        <input type="text" id="study-subject" placeholder="例如: 数学、英语等">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="study-duration">学习时长 (小时/天)</label>
+                        <input type="number" id="study-duration" min="0.5" max="10" step="0.5" value="2">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="study-days">学习天数</label>
+                        <input type="number" id="study-days" min="1" max="30" value="7">
+                    </div>
+                    
+                    <button class="btn" onclick="generateStudyPlan()">生成学习计划</button>
+                    
+                    <div class="result" id="study-plan-result">
+                        <h4>学习计划</h4>
+                        <p id="study-plan-output">请输入科目并点击生成按钮</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+    
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>工具箱</h3>
+                <p>免费在线工具集合，让生活和工作更便捷</p>
+            </div>
+            <div class="footer-section">
+                <h3>工具分类</h3>
+                <ul>
+                    <li><a href="daily.html">日常工具</a></li>
+                    <li><a href="creative.html">创意工具</a></li>
+                    <li><a href="study.html">学习工具</a></li>
+                    <li><a href="../games/index.html">游戏</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>关于我们</h3>
+                <ul>
+                    <li><a href="../about.html">关于我们</a></li>
+                    <li><a href="../contact.html">联系我们</a></li>
+                    <li><a href="../privacy.html">隐私政策</a></li>
+                    <li><a href="../terms.html">使用条款</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 工具箱 - 免费在线工具集合 | 所有工具均为免费使用</p>
+        </div>
+    </footer>
+    
+    <script>
+        // 单词记忆工具
+        const basicWords = [
+            { word: 'apple', meaning: '苹果' },
+            { word: 'banana', meaning: '香蕉' },
+            { word: 'cat', meaning: '猫' },
+            { word: 'dog', meaning: '狗' },
+            { word: 'egg', meaning: '鸡蛋' },
+            { word: 'fish', meaning: '鱼' },
+            { word: 'goat', meaning: '山羊' },
+            { word: 'house', meaning: '房子' },
+            { word: 'ice', meaning: '冰' },
+            { word: 'jacket', meaning: '夹克' },
+            { word: 'kite', meaning: '风筝' },
+            { word: 'lion', meaning: '狮子' },
+            { word: 'milk', meaning: '牛奶' },
+            { word: 'notebook', meaning: '笔记本' },
+            { word: 'orange', meaning: '橙子' },
+            { word: 'pencil', meaning: '铅笔' },
+            { word: 'queen', meaning: '女王' },
+            { word: 'rabbit', meaning: '兔子' },
+            { word: 'sun', meaning: '太阳' },
+            { word: 'tree', meaning: '树' }
+        ];
+        
+        const intermediateWords = [
+            { word: 'beautiful', meaning: '美丽的' },
+            { word: 'comfortable', meaning: '舒适的' },
+            { word: 'delicious', meaning: '美味的' },
+            { word: 'expensive', meaning: '昂贵的' },
+            { word: 'friendly', meaning: '友好的' },
+            { word: 'generous', meaning: '慷慨的' },
+            { word: 'happy', meaning: '快乐的' },
+            { word: 'intelligent', meaning: '聪明的' },
+            { word: 'kind', meaning: '善良的' },
+            { word: 'lazy', meaning: '懒惰的' },
+            { word: 'modern', meaning: '现代的' },
+            { word: 'nice', meaning: '好的' },
+            { word: 'old', meaning: '老的' },
+            { word: 'patient', meaning: '耐心的' },
+            { word: 'quick', meaning: '快的' },
+            { word: 'responsible', meaning: '负责任的' },
+            { word: 'smart', meaning: '聪明的' },
+            { word: 'tall', meaning: '高的' },
+            { word: 'ugly', meaning: '丑陋的' },
+            { word: 'young', meaning: '年轻的' }
+        ];
+        
+        const advancedWords = [
+            { word: 'abundant', meaning: '丰富的' },
+            { word: 'ambiguous', meaning: '模棱两可的' },
+            { word: 'benevolent', meaning: '仁慈的' },
+            { word: 'circumspect', meaning: '谨慎的' },
+            { word: 'deferential', meaning: '恭敬的' },
+            { word: 'eloquent', meaning: '雄辩的' },
+            { word: 'fervent', meaning: '热情的' },
+            { word: 'gregarious', meaning: '合群的' },
+            { word: 'heterogeneous', meaning: '异质的' },
+            { word: 'impervious', meaning: '不受影响的' },
+            { word: 'jovial', meaning: '快乐的' },
+            { word: 'kinetic', meaning: '运动的' },
+            { word: 'loquacious', meaning: '健谈的' },
+            { word: 'malleable', meaning: '可塑的' },
+            { word: 'nonchalant', meaning: '漠不关心的' },
+            { word: 'ostentatious', meaning: '炫耀的' },
+            { word: 'pervasive', meaning: '普遍的' },
+            { word: 'quixotic', meaning: '空想的' },
+            { word: 'resilient', meaning: '有弹性的' },
+            { word: 'sophisticated', meaning: '复杂的' }
+        ];
+        
+        // 生成单词
+        function generateVocabulary() {
+            const level = document.getElementById('vocabulary-level').value;
+            const count = parseInt(document.getElementById('vocabulary-count').value);
+            const output = document.getElementById('vocabulary-list');
+            output.innerHTML = '';
+            
+            let words;
+            switch (level) {
+                case 'basic':
+                    words = basicWords;
+                    break;
+                case 'intermediate':
+                    words = intermediateWords;
+                    break;
+                case 'advanced':
+                    words = advancedWords;
+                    break;
+            }
+            
+            // 随机选择单词
+            const shuffled = words.sort(() => 0.5 - Math.random());
+            const selected = shuffled.slice(0, count);
+            
+            selected.forEach((item, index) => {
+                const li = document.createElement('li');
+                li.textContent = `${index + 1}. ${item.word} - ${item.meaning}`;
+                output.appendChild(li);
+            });
+        }
+        
+        // 语法检查器
+        function checkGrammar() {
+            const input = document.getElementById('grammar-input').value;
+            const output = document.getElementById('grammar-output');
+            
+            if (!input.trim()) {
+                output.textContent = '请输入要检查的文本';
+                return;
+            }
+            
+            // 简单的语法检查规则
+            const errors = [];
+            
+            // 检查句子首字母大写
+            const sentences = input.split(/[.!?]+/).filter(s => s.trim());
+            sentences.forEach((sentence, index) => {
+                const firstChar = sentence.trim()[0];
+                if (firstChar && firstChar !== firstChar.toUpperCase()) {
+                    errors.push(`第 ${index + 1} 句：句子首字母应大写`);
+                }
+            });
+            
+            // 检查标点符号后空格
+            if (/(\.|!|\?)[A-Za-z]/.test(input)) {
+                errors.push('标点符号后应加空格');
+            }
+            
+            // 检查重复单词
+            const words = input.toLowerCase().split(/\s+/);
+            const duplicates = [];
+            for (let i = 0; i < words.length - 1; i++) {
+                if (words[i] === words[i + 1] && !duplicates.includes(words[i])) {
+                    duplicates.push(words[i]);
+                }
+            }
+            if (duplicates.length > 0) {
+                errors.push(`重复单词：${duplicates.join(', ')}`);
+            }
+            
+            if (errors.length === 0) {
+                output.textContent = '未发现明显的语法错误';
+            } else {
+                output.innerHTML = '发现以下问题：<br>' + errors.join('<br>');
+            }
+        }
+        
+        // 倒计时工具
+        let countdownInterval;
+        let totalSeconds;
+        
+        function startCountdown() {
+            const hours = parseInt(document.getElementById('countdown-hours').value) || 0;
+            const minutes = parseInt(document.getElementById('countdown-minutes').value) || 0;
+            const seconds = parseInt(document.getElementById('countdown-seconds').value) || 0;
+            
+            totalSeconds = hours * 3600 + minutes * 60 + seconds;
+            
+            if (totalSeconds <= 0) {
+                alert('请输入有效的倒计时时间');
+                return;
+            }
+            
+            // 清除之前的倒计时
+            if (countdownInterval) {
+                clearInterval(countdownInterval);
+            }
+            
+            updateCountdownDisplay();
+            
+            countdownInterval = setInterval(() => {
+                totalSeconds--;
+                updateCountdownDisplay();
+                
+                if (totalSeconds <= 0) {
+                    clearInterval(countdownInterval);
+                    alert('倒计时结束！');
+                }
+            }, 1000);
+        }
+        
+        function pauseCountdown() {
+            if (countdownInterval) {
+                clearInterval(countdownInterval);
+                countdownInterval = null;
+            }
+        }
+        
+        function resetCountdown() {
+            if (countdownInterval) {
+                clearInterval(countdownInterval);
+                countdownInterval = null;
+            }
+            document.getElementById('countdown-timer').textContent = '00:01:00';
+        }
+        
+        function updateCountdownDisplay() {
+            const hours = Math.floor(totalSeconds / 3600);
+            const minutes = Math.floor((totalSeconds % 3600) / 60);
+            const seconds = totalSeconds % 60;
+            
+            const formatted = `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            document.getElementById('countdown-timer').textContent = formatted;
+        }
+        
+        // 学习计划生成器
+        function generateStudyPlan() {
+            const subject = document.getElementById('study-subject').value || '学习';
+            const duration = parseFloat(document.getElementById('study-duration').value);
+            const days = parseInt(document.getElementById('study-days').value);
+            const output = document.getElementById('study-plan-output');
+            
+            if (duration <= 0 || days <= 0) {
+                output.textContent = '请输入有效的学习时长和天数';
+                return;
+            }
+            
+            let plan = `# ${subject} 学习计划\n\n`;
+            plan += `总学习时长：${duration * days} 小时\n`;
+            plan += `每天学习时长：${duration} 小时\n\n`;
+            
+            for (let i = 1; i <= days; i++) {
+                plan += `## 第 ${i} 天\n`;
+                plan += `1. 复习前一天的内容 (30分钟)\n`;
+                plan += `2. 学习新内容 (${(duration - 1).toFixed(1)} 小时)\n`;
+                plan += `3. 做练习和巩固 (30分钟)\n\n`;
+            }
+            
+            output.innerHTML = plan.replace(/\n/g, '<br>');
+        }
+    </script>
+</body>
+</html>

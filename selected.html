@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="八零心声精选内容 - 汇集最高点赞、最高转发、最高评论的优质内容，展现八零后的精彩故事和心声。">
+    <meta name="keywords" content="八零心声,精选内容,热门内容,最高点赞,最高转发,最高评论,八零后故事">
+    <meta name="author" content="八零心声团队">
+    <meta name="robots" content="index, follow">
+    <title>精选内容 - 八零心声</title>
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <nav class="main-nav">
+            <div class="logo">
+                <a href="index.html" class="logo-link">
+                    <h1>八零心声</h1>
+                </a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">首页</a></li>
+                <li><a href="selected.html" class="active">精选内容</a></li>
+                <li><a href="leaderboard.html">排行榜</a></li>
+                <li><a href="notifications.html" class="notification-link">
+                    消息 <span class="badge">3</span>
+                </a></li>
+                <li><a href="profile.html" class="profile-link" id="user-profile">
+                    <div class="avatar" id="user-avatar">登</div>
+                    <span id="user-name">登录</span>
+                </a></li>
+            </ul>
+            <button class="post-btn" onclick="window.location.href='post.html'">发布</button>
+        </nav>
+    </header>
+    
+    <main>
+        <div class="selected-container">
+            <div class="selected-header">
+                <h2>精选内容</h2>
+                <p>最受欢迎的八零后故事和心声</p>
+            </div>
+            
+            <div class="selected-tabs">
+                <button class="tab-btn active" data-tab="likes">最高点赞</button>
+                <button class="tab-btn" data-tab="shares">最高转发</button>
+                <button class="tab-btn" data-tab="comments">最高评论</button>
+            </div>
+            
+            <div class="tab-content active" id="likes-tab">
+                <div class="content-container">
+                    <!-- 内容卡片 1 -->
+                    <div class="content-card">
+                        <div class="card-header">
+                            <div class="user-info">
+                                <div class="avatar">赵</div>
+                                <div class="user-details">
+                                    <h4>赵六</h4>
+                                    <p>3天前</p>
+                                </div>
+                            </div>
+                            <div class="post-category">怀旧回忆</div>
+                        </div>
+                        <div class="card-content">
+                            <h3>那些年我们追过的电视剧</h3>
+                            <p>霍元甲、上海滩、射雕英雄传...这些经典的电视剧陪伴我们度过了童年和青少年时光。那时候，全村人挤在一台电视机前看电视剧的场景，你还记得吗？</p>
+                            <div class="post-images">
+                                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=retro%20tv%20shows%20from%2080s&image_size=square" alt="经典电视剧">
+                                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=people%20watching%20tv%20together%20in%20old%20times&image_size=square" alt="一起看电视">
+                                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=classic%20chinese%20tv%20series%20poster&image_size=square" alt="电视剧海报">
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button class="action-btn like-btn active">
+                                <span class="icon">♥</span> <span>89</span>
+                            </button>
+                            <button class="action-btn comment-btn">
+                                <span class="icon">💬</span> <span>32</span>
+                            </button>
+                            <button class="action-btn share-btn">
+                                <span class="icon">↗</span> <span>25</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- 内容卡片 2 -->
+                    <div class="content-card">
+                        <div class="card-header">
+                            <div class="user-info">
+                                <div class="avatar">李</div>
+                                <div class="user-details">
+                                    <h4>李四</h4>
+                                    <p>5小时前</p>
+                                </div>
+                            </div>
+                            <div class="post-category">生活感悟</div>
+                        </div>
+                        <div class="card-content">
+                            <h3>人到中年，才明白的那些道理</h3>
+                            <p>作为八零后，我们已经步入中年。回头看看走过的路，有欢笑，有泪水，有遗憾，也有收获。现在才明白，健康最重要，家人最珍贵...</p>
+                        </div>
+                        <div class="card-footer">
+                            <button class="action-btn like-btn">
+                                <span class="icon">♥</span> <span>67</span>
+                            </button>
+                            <button class="action-btn comment-btn">
+                                <span class="icon">💬</span> <span>23</span>
+                            </button>
+                            <button class="action-btn share-btn">
+                                <span class="icon">↗</span> <span>12</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- 内容卡片 3 -->
+                    <div class="content-card">
+                        <div class="card-header">
+                            <div class="user-info">
+                                <div class="avatar">张</div>
+                                <div class="user-details">
+                                    <h4>张三</h4>
+                                    <p>2小时前</p>
+                                </div>
+                            </div>
+                            <div class="post-category">怀旧回忆</div>
+                        </div>
+                        <div class="card-content">
+                            <h3>还记得当年的小霸王游戏机吗？</h3>
+                            <p>那时候，为了玩魂斗罗、超级玛丽，每天放学回家就赶紧做作业，然后和小伙伴们轮流玩。现在想想，那时候的快乐真的很简单...</p>
+                            <div class="post-images">
+                                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=retro%20video%20game%20console%20from%2080s&image_size=square" alt="小霸王游戏机">
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button class="action-btn like-btn">
+                                <span class="icon">♥</span> <span>42</span>
+                            </button>
+                            <button class="action-btn comment-btn">
+                                <span class="icon">💬</span> <span>15</span>
+                            </button>
+                            <button class="action-btn share-btn">
+                                <span class="icon">↗</span> <span>8</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="shares-tab">
+                <div class="content-container">
+                    <!-- 内容卡片 1 -->
+                    <div class="content-card">
+                        <div class="card-header">
+                            <div class="user-info">
+                                <div class="avatar">赵</div>
+                                <div class="user-details">
+                                    <h4>赵六</h4>
+                                    <p>3天前</p>
+                                </div>
+                            </div>
+                            <div class="post-category">怀旧回忆</div>
+                        </div>
+                        <div class="card-content">
+                            <h3>那些年我们追过的电视剧</h3>
+                            <p>霍元甲、上海滩、射雕英雄传...这些经典的电视剧陪伴我们度过了童年和青少年时光。那时候，全村人挤在一台电视机前看电视剧的场景，你还记得吗？</p>
+                            <div class="post-images">
+                                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=retro%20tv%20shows%20from%2080s&image_size=square" alt="经典电视剧">
+                                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=people%20watching%20tv%20together%20in%20old%20times&image_size=square" alt="一起看电视">
+                                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=classic%20chinese%20tv%20series%20poster&image_size=square" alt="电视剧海报">
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button class="action-btn like-btn">
+                                <span class="icon">♥</span> <span>89</span>
+                            </button>
+                            <button class="action-btn comment-btn">
+                                <span class="icon">💬</span> <span>32</span>
+                            </button>
+                            <button class="action-btn share-btn active">
+                                <span class="icon">↗</span> <span>25</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="comments-tab">
+                <div class="content-container">
+                    <!-- 内容卡片 1 -->
+                    <div class="content-card">
+                        <div class="card-header">
+                            <div class="user-info">
+                                <div class="avatar">赵</div>
+                                <div class="user-details">
+                                    <h4>赵六</h4>
+                                    <p>3天前</p>
+                                </div>
+                            </div>
+                            <div class="post-category">怀旧回忆</div>
+                        </div>
+                        <div class="card-content">
+                            <h3>那些年我们追过的电视剧</h3>
+                            <p>霍元甲、上海滩、射雕英雄传...这些经典的电视剧陪伴我们度过了童年和青少年时光。那时候，全村人挤在一台电视机前看电视剧的场景，你还记得吗？</p>
+                            <div class="post-images">
+                                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=retro%20tv%20shows%20from%2080s&image_size=square" alt="经典电视剧">
+                                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=people%20watching%20tv%20together%20in%20old%20times&image_size=square" alt="一起看电视">
+                                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=classic%20chinese%20tv%20series%20poster&image_size=square" alt="电视剧海报">
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button class="action-btn like-btn">
+                                <span class="icon">♥</span> <span>89</span>
+                            </button>
+                            <button class="action-btn comment-btn active">
+                                <span class="icon">💬</span> <span>32</span>
+                            </button>
+                            <button class="action-btn share-btn">
+                                <span class="icon">↗</span> <span>25</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>关于八零心声</h3>
+                <p>八零心声是专为八零后打造的交流平台，在这里你可以分享你的故事，倾听他人的心声，找到志同道合的朋友。</p>
+            </div>
+            <div class="footer-section">
+                <h3>快速链接</h3>
+                <ul>
+                    <li><a href="index.html">首页</a></li>
+                    <li><a href="selected.html">精选内容</a></li>
+                    <li><a href="leaderboard.html">排行榜</a></li>
+                    <li><a href="notifications.html">消息中心</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>联系我们</h3>
+                <ul>
+                    <li>邮箱：contact@balingshengsheng.com</li>
+                    <li>微信：balingshengsheng</li>
+                    <li>QQ群：123456789</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 八零心声 | 八零后的专属交流平台</p>
+        </div>
+    </footer>
+    
+    <script src="js/bundle.js"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>俄罗斯方块 - 我的小游戏网站</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header>
+        <h1>我的小游戏网站</h1>
+        <nav>
+            <ul>
+                <li><a href="../index.html">首页</a></li>
+                <li><a href="#">游戏分类</a></li>
+                <li><a href="#">关于我</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <main>
+        <div class="game-container">
+            <div class="game-header">
+                <h2>俄罗斯方块</h2>
+                <p>经典的俄罗斯方块游戏，控制方块下落并排列，挑战你的反应能力！</p>
+            </div>
+            
+            <div style="display: flex; flex-direction: column; align-items: center;">
+                <canvas id="tetrisCanvas" class="game-canvas" width="300" height="600"></canvas>
+                <div style="margin-top: 1rem; text-align: center;">
+                    <p><strong>下一个方块：</strong></p>
+                    <canvas id="nextPieceCanvas" width="100" height="100"></canvas>
+                </div>
+            </div>
+            
+            <div class="game-controls">
+                <button class="control-btn" onclick="startTetris()">开始游戏</button>
+                <button class="control-btn" onclick="pauseTetris()">暂停</button>
+                <button class="control-btn" onclick="resetTetris()">重新开始</button>
+            </div>
+            
+            <div class="game-info">
+                <h3>游戏说明</h3>
+                <ul>
+                    <li>使用方向键左右移动方块</li>
+                    <li>使用向下键加速下落</li>
+                    <li>使用空格键旋转方块</li>
+                    <li>当一行填满时会消除并得分</li>
+                    <li>方块堆叠到顶部游戏结束</li>
+                </ul>
+                <p><strong>当前分数：</strong><span id="tetrisScore">0</span></p>
+                <p><strong>等级：</strong><span id="tetrisLevel">1</span></p>
+            </div>
+        </div>
+    </main>
+    
+    <footer>
+        <p>&copy; 2026 我的小游戏网站 | 所有游戏均为个人练习作品</p>
+    </footer>
+    
+    <script src="tetris.js"></script>
+</body>
+</html>

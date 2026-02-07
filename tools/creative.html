@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="创意工具集合，包括名字生成器、文案生成器、颜色工具等创意工具">
+    <meta name="keywords" content="创意工具,名字生成器,文案生成器,颜色工具,随机数生成器">
+    <title>创意工具 - 工具箱</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header>
+        <h1>工具箱 - 免费在线工具集合</h1>
+        <nav>
+            <ul>
+                <li><a href="../index.html">首页</a></li>
+                <li><a href="daily.html">日常工具</a></li>
+                <li><a href="creative.html">创意工具</a></li>
+                <li><a href="study.html">学习工具</a></li>
+                <li><a href="../games/index.html">游戏</a></li>
+                <li><a href="../about.html">关于我们</a></li>
+                <li><a href="../contact.html">联系我们</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <main>
+        <div class="tool-container">
+            <div class="tool-header">
+                <h2>创意工具</h2>
+                <p>激发创意的工具，让灵感无限</p>
+            </div>
+            
+            <!-- 名字生成器 -->
+            <section class="tool-section" id="name-generator">
+                <h3>名字生成器</h3>
+                <div class="tool-content">
+                    <div class="form-group">
+                        <label for="name-type">生成类型</label>
+                        <select id="name-type">
+                            <option value="chinese">中文名字</option>
+                            <option value="game">游戏角色名字</option>
+                            <option value="nickname">昵称</option>
+                            <option value="company">公司名字</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="name-count">生成数量</label>
+                        <input type="number" id="name-count" min="1" max="20" value="5">
+                    </div>
+                    
+                    <button class="btn" onclick="generateNames()">生成名字</button>
+                    
+                    <div class="result" id="name-result">
+                        <h4>生成的名字</h4>
+                        <ul id="name-output">
+                            <li>点击生成名字按钮</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- 文案生成器 -->
+            <section class="tool-section" id="copywriter">
+                <h3>文案生成器</h3>
+                <div class="tool-content">
+                    <div class="form-group">
+                        <label for="copy-type">文案类型</label>
+                        <select id="copy-type">
+                            <option value="social">社交媒体文案</option>
+                            <option value="ad">广告文案</option>
+                            <option value="product">产品描述</option>
+                            <option value="event">活动文案</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="copy-topic">主题/关键词</label>
+                        <input type="text" id="copy-topic" placeholder="例如: 新品上市、促销活动等">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="copy-length">长度</label>
+                        <select id="copy-length">
+                            <option value="short">简短 (10-30字)</option>
+                            <option value="medium">中等 (30-100字)</option>
+                            <option value="long">较长 (100-200字)</option>
+                        </select>
+                    </div>
+                    
+                    <button class="btn" onclick="generateCopy()">生成文案</button>
+                    
+                    <div class="result" id="copy-result">
+                        <h4>生成的文案</h4>
+                        <p id="copy-output">请输入主题并点击生成文案按钮</p>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- 颜色工具 -->
+            <section class="tool-section" id="color-tools">
+                <h3>颜色工具</h3>
+                <div class="tool-content">
+                    <div class="form-group">
+                        <label for="color-picker">选择颜色</label>
+                        <input type="color" id="color-picker" value="#3498db">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="color-code">颜色代码</label>
+                        <input type="text" id="color-code" value="#3498db" readonly>
+                        <button class="btn" onclick="copyColorCode()">复制代码</button>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>颜色预览</label>
+                        <div id="color-preview" style="width: 100%; height: 100px; background-color: #3498db; border-radius: 4px;"></div>
+                    </div>
+                    
+                    <div class="result" id="color-result">
+                        <h4>颜色信息</h4>
+                        <p id="color-info">
+                            <strong>HEX:</strong> #3498db<br>
+                            <strong>RGB:</strong> 52, 152, 219<br>
+                            <strong>HSL:</strong> 207°, 70%, 53%
+                        </p>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- 随机数生成器 -->
+            <section class="tool-section" id="random-number">
+                <h3>随机数生成器</h3>
+                <div class="tool-content">
+                    <div class="form-group">
+                        <label for="min-value">最小值</label>
+                        <input type="number" id="min-value" value="1">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="max-value">最大值</label>
+                        <input type="number" id="max-value" value="100">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="random-count">生成数量</label>
+                        <input type="number" id="random-count" min="1" max="50" value="5">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="unique-numbers"> 唯一值
+                        </label>
+                    </div>
+                    
+                    <button class="btn" onclick="generateRandomNumbers()">生成随机数</button>
+                    
+                    <div class="result" id="random-result">
+                        <h4>生成的随机数</h4>
+                        <p id="random-output">点击生成随机数按钮</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+    
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>工具箱</h3>
+                <p>免费在线工具集合，让生活和工作更便捷</p>
+            </div>
+            <div class="footer-section">
+                <h3>工具分类</h3>
+                <ul>
+                    <li><a href="daily.html">日常工具</a></li>
+                    <li><a href="creative.html">创意工具</a></li>
+                    <li><a href="study.html">学习工具</a></li>
+                    <li><a href="../games/index.html">游戏</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>关于我们</h3>
+                <ul>
+                    <li><a href="../about.html">关于我们</a></li>
+                    <li><a href="../contact.html">联系我们</a></li>
+                    <li><a href="../privacy.html">隐私政策</a></li>
+                    <li><a href="../terms.html">使用条款</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 工具箱 - 免费在线工具集合 | 所有工具均为免费使用</p>
+        </div>
+    </footer>
+    
+    <script>
+        // 名字生成器
+        const chineseSurnames = ['王', '李', '张', '刘', '陈', '杨', '赵', '黄', '周', '吴', '徐', '孙', '马', '朱', '胡', '郭', '何', '高', '林', '罗'];
+        const chineseNames = ['伟', '芳', '娜', '敏', '静', '丽', '强', '磊', '军', '洋', '勇', '艳', '杰', '娟', '涛', '明', '超', '秀', '霞', '平', '桂', '芳', '燕', '玲', '敏', '静', '丽', '强', '磊', '军'];
+        const gameNames = ['龙', '虎', '凤', '凰', '剑', '侠', '客', '士', '师', '尊', '王', '皇', '帝', '神', '魔', '妖', '仙', '道', '佛', '圣'];
+        const nicknames = ['小', '大', '老', '阿', '宝', '贝', '仔', '哥', '姐', '弟', '妹', '帅', '美', '酷', '萌', '呆', '傻', '笨', '坏', '好'];
+        const companyPrefixes = ['恒', '兴', '顺', '发', '昌', '盛', '隆', '泰', '福', '祥', '和', '安', '康', '宁', '乐', '喜', '吉', '庆', '瑞', '玉'];
+        const companySuffixes = ['科技', '贸易', '实业', '电子', '网络', '传媒', '文化', '教育', '医疗', '健康', '食品', '餐饮', '服饰', '建材', '物流', '旅游', '娱乐', '体育', '金融', '投资'];
+        
+        // 生成名字
+        function generateNames() {
+            const type = document.getElementById('name-type').value;
+            const count = parseInt(document.getElementById('name-count').value);
+            const output = document.getElementById('name-output');
+            output.innerHTML = '';
+            
+            for (let i = 0; i < count; i++) {
+                let name;
+                switch (type) {
+                    case 'chinese':
+                        const surname = chineseSurnames[Math.floor(Math.random() * chineseSurnames.length)];
+                        const givenName1 = chineseNames[Math.floor(Math.random() * chineseNames.length)];
+                        const givenName2 = chineseNames[Math.floor(Math.random() * chineseNames.length)];
+                        name = surname + givenName1 + (Math.random() > 0.5 ? givenName2 : '');
+                        break;
+                    case 'game':
+                        const prefix = gameNames[Math.floor(Math.random() * gameNames.length)];
+                        const suffix = gameNames[Math.floor(Math.random() * gameNames.length)];
+                        name = prefix + (Math.random() > 0.5 ? '之' : '') + suffix;
+                        break;
+                    case 'nickname':
+                        const nickPrefix = nicknames[Math.floor(Math.random() * nicknames.length)];
+                        const nickSuffix = chineseNames[Math.floor(Math.random() * chineseNames.length)];
+                        name = nickPrefix + nickSuffix;
+                        break;
+                    case 'company':
+                        const compPrefix = companyPrefixes[Math.floor(Math.random() * companyPrefixes.length)];
+                        const compMiddle = companyPrefixes[Math.floor(Math.random() * companyPrefixes.length)];
+                        const compSuffix = companySuffixes[Math.floor(Math.random() * companySuffixes.length)];
+                        name = compPrefix + (Math.random() > 0.5 ? compMiddle : '') + compSuffix;
+                        break;
+                }
+                const li = document.createElement('li');
+                li.textContent = name;
+                output.appendChild(li);
+            }
+        }
+        
+        // 文案生成器
+        const socialTemplates = [
+            '今天是个好日子，分享一下我的{{topic}}，大家觉得怎么样？',
+            '刚刚发现了一个超棒的{{topic}}，忍不住要和大家分享！',
+            '{{topic}}真的太神奇了，改变了我的生活！',
+            '推荐给大家一个好东西：{{topic}}，用过都说好！',
+            '今天体验了{{topic}}，感觉整个人都不一样了！',
+            '{{topic}}让我的生活变得更简单，强烈推荐！',
+            '想知道我最近在忙什么吗？就是这个{{topic}}！',
+            '分享一个小秘密：{{topic}}是我的秘密武器！',
+            '{{topic}}简直是神器，我不允许你们不知道！',
+            '最近被{{topic}}圈粉了，太好用了！'
+        ];
+        
+        const adTemplates = [
+            '{{topic}}，您值得拥有！',
+            '选择{{topic}}，选择品质生活！',
+            '{{topic}}，让生活更美好！',
+            '{{topic}}，引领时尚潮流！',
+            '{{topic}}，为您的生活增添色彩！',
+            '{{topic}}，专业品质，值得信赖！',
+            '{{topic}}，您的贴心伙伴！',
+            '{{topic}}，开启智能生活新篇章！',
+            '{{topic}}，让每一天都充满惊喜！',
+            '{{topic}}，品质之选，明智之选！'
+        ];
+        
+        const productTemplates = [
+            '{{topic}}采用优质材料制作，经久耐用，美观大方。',
+            '我们的{{topic}}设计新颖，功能强大，满足您的各种需求。',
+            '{{topic}}是我们的明星产品，深受消费者喜爱。',
+            '选择{{topic}}，享受高品质生活。',
+            '{{topic}}做工精细，细节到位，彰显您的品味。',
+            '我们的{{topic}}经过严格的质量检测，确保每一件产品都符合标准。',
+            '{{topic}}不仅实用，更是一件艺术品。',
+            '{{topic}}为您的生活带来便利，让您的每一天都更加美好。',
+            '我们致力于为您提供最好的{{topic}}，让您满意是我们的追求。',
+            '{{topic}}是您生活中不可或缺的好帮手。'
+        ];
+        
+        const eventTemplates = [
+            '【活动通知】{{topic}}即将开始，敬请期待！',
+            '热烈欢迎参加我们的{{topic}}，精彩不容错过！',
+            '{{topic}}将于近期举行，诚挚邀请您的参与！',
+            '【限时活动】{{topic}}，机会难得！',
+            '{{topic}}等你来，惊喜不断！',
+            '【重磅消息】{{topic}}即将启动，敬请关注！',
+            '{{topic}}，与您不见不散！',
+            '【活动预告】{{topic}}，精彩即将上演！',
+            '{{topic}}，一场不容错过的盛宴！',
+            '【邀请函】诚邀您参加{{topic}}，共襄盛举！'
+        ];
+        
+        // 生成文案
+        function generateCopy() {
+            const type = document.getElementById('copy-type').value;
+            const topic = document.getElementById('copy-topic').value || '产品';
+            const length = document.getElementById('copy-length').value;
+            const output = document.getElementById('copy-output');
+            
+            let templates;
+            switch (type) {
+                case 'social':
+                    templates = socialTemplates;
+                    break;
+                case 'ad':
+                    templates = adTemplates;
+                    break;
+                case 'product':
+                    templates = productTemplates;
+                    break;
+                case 'event':
+                    templates = eventTemplates;
+                    break;
+            }
+            
+            const randomTemplate = templates[Math.floor(Math.random() * templates.length)];
+            let copy = randomTemplate.replace('{{topic}}', topic);
+            
+            // 根据长度调整文案
+            if (length === 'long' && type !== 'ad') {
+                copy += ' ' + templates[Math.floor(Math.random() * templates.length)].replace('{{topic}}', topic);
+            } else if (length === 'short' && type !== 'social') {
+                copy = copy.substring(0, copy.length / 2) + '...';
+            }
+            
+            output.textContent = copy;
+        }
+        
+        // 颜色工具
+        function updateColorInfo() {
+            const color = document.getElementById('color-picker').value;
+            const colorCode = document.getElementById('color-code');
+            const colorPreview = document.getElementById('color-preview');
+            const colorInfo = document.getElementById('color-info');
+            
+            colorCode.value = color;
+            colorPreview.style.backgroundColor = color;
+            
+            // 转换颜色格式
+            const rgb = hexToRgb(color);
+            const hsl = rgbToHsl(rgb.r, rgb.g, rgb.b);
+            
+            colorInfo.innerHTML = `
+                <strong>HEX:</strong> ${color}<br>
+                <strong>RGB:</strong> ${rgb.r}, ${rgb.g}, ${rgb.b}<br>
+                <strong>HSL:</strong> ${Math.round(hsl.h)}°, ${Math.round(hsl.s)}%, ${Math.round(hsl.l)}%
+            `;
+        }
+        
+        // HEX转RGB
+        function hexToRgb(hex) {
+            const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+            return result ? {
+                r: parseInt(result[1], 16),
+                g: parseInt(result[2], 16),
+                b: parseInt(result[3], 16)
+            } : null;
+        }
+        
+        // RGB转HSL
+        function rgbToHsl(r, g, b) {
+            r /= 255;
+            g /= 255;
+            b /= 255;
+            const max = Math.max(r, g, b);
+            const min = Math.min(r, g, b);
+            let h, s, l = (max + min) / 2;
+            
+            if (max === min) {
+                h = s = 0;
+            } else {
+                const d = max - min;
+                s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+                switch (max) {
+                    case r: h = (g - b) / d + (g < b ? 6 : 0); break;
+                    case g: h = (b - r) / d + 2; break;
+                    case b: h = (r - g) / d + 4; break;
+                }
+                h /= 6;
+            }
+            
+            return {
+                h: h * 360,
+                s: s * 100,
+                l: l * 100
+            };
+        }
+        
+        // 复制颜色代码
+        function copyColorCode() {
+            const colorCode = document.getElementById('color-code');
+            colorCode.select();
+            document.execCommand('copy');
+            alert('颜色代码已复制到剪贴板');
+        }
+        
+        // 生成随机数
+        function generateRandomNumbers() {
+            const min = parseInt(document.getElementById('min-value').value);
+            const max = parseInt(document.getElementById('max-value').value);
+            const count = parseInt(document.getElementById('random-count').value);
+            const unique = document.getElementById('unique-numbers').checked;
+            const output = document.getElementById('random-output');
+            
+            if (min > max) {
+                output.textContent = '最小值不能大于最大值';
+                return;
+            }
+            
+            if (unique && (max - min + 1) < count) {
+                output.textContent = '范围太小，无法生成指定数量的唯一值';
+                return;
+            }
+            
+            const numbers = [];
+            while (numbers.length < count) {
+                const randomNum = Math.floor(Math.random() * (max - min + 1)) + min;
+                if (!unique || !numbers.includes(randomNum)) {
+                    numbers.push(randomNum);
+                }
+            }
+            
+            output.textContent = numbers.join(', ');
+        }
+        
+        // 初始化颜色工具
+        function initColorTool() {
+            const colorPicker = document.getElementById('color-picker');
+            colorPicker.addEventListener('input', updateColorInfo);
+            updateColorInfo();
+        }
+        
+        // 初始化所有工具
+        window.addEventListener('DOMContentLoaded', function() {
+            initColorTool();
+        });
+    </script>
+</body>
+</html>

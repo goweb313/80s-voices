@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="八零心声排行榜 - 展示积分排行、活跃度排行和贡献排行，表彰八零后社区的活跃用户。">
+    <meta name="keywords" content="八零心声,排行榜,积分排行,活跃度排行,贡献排行,活跃用户">
+    <meta name="author" content="八零心声团队">
+    <meta name="robots" content="index, follow">
+    <title>排行榜 - 八零心声</title>
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <nav class="main-nav">
+            <div class="logo">
+                <a href="index.html" class="logo-link">
+                    <h1>八零心声</h1>
+                </a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">首页</a></li>
+                <li><a href="selected.html">精选内容</a></li>
+                <li><a href="leaderboard.html" class="active">排行榜</a></li>
+                <li><a href="notifications.html" class="notification-link">
+                    消息 <span class="badge">3</span>
+                </a></li>
+                <li><a href="profile.html" class="profile-link" id="user-profile">
+                    <div class="avatar" id="user-avatar">登</div>
+                    <span id="user-name">登录</span>
+                </a></li>
+            </ul>
+            <button class="post-btn" onclick="window.location.href='post.html'">发布</button>
+        </nav>
+    </header>
+    
+    <main>
+        <div class="leaderboard-container">
+            <div class="leaderboard-header">
+                <h2>排行榜</h2>
+                <p>八零后社区的活跃用户</p>
+            </div>
+            
+            <div class="leaderboard-tabs">
+                <button class="tab-btn active" data-tab="points">积分排行</button>
+                <button class="tab-btn" data-tab="activity">活跃度排行</button>
+                <button class="tab-btn" data-tab="contribution">贡献排行</button>
+            </div>
+            
+            <div class="tab-content active" id="points-tab">
+                <div class="leaderboard-list">
+                    <!-- 排行榜项 1 -->
+                    <div class="leaderboard-item top">
+                        <div class="rank">1</div>
+                        <div class="user-info">
+                            <div class="avatar">张</div>
+                            <h4>张三</h4>
+                        </div>
+                        <div class="points">
+                            <span class="points-value">1250</span>
+                            <span class="points-label">积分</span>
+                        </div>
+                        <div class="badge top1">积分之王</div>
+                    </div>
+                    
+                    <!-- 排行榜项 2 -->
+                    <div class="leaderboard-item top">
+                        <div class="rank">2</div>
+                        <div class="user-info">
+                            <div class="avatar">李</div>
+                            <h4>李四</h4>
+                        </div>
+                        <div class="points">
+                            <span class="points-value">980</span>
+                            <span class="points-label">积分</span>
+                        </div>
+                        <div class="badge top2">榜眼</div>
+                    </div>
+                    
+                    <!-- 排行榜项 3 -->
+                    <div class="leaderboard-item top">
+                        <div class="rank">3</div>
+                        <div class="user-info">
+                            <div class="avatar">王</div>
+                            <h4>王五</h4>
+                        </div>
+                        <div class="points">
+                            <span class="points-value">850</span>
+                            <span class="points-label">积分</span>
+                        </div>
+                        <div class="badge top3">探花</div>
+                    </div>
+                    
+                    <!-- 排行榜项 4 -->
+                    <div class="leaderboard-item">
+                        <div class="rank">4</div>
+                        <div class="user-info">
+                            <div class="avatar">赵</div>
+                            <h4>赵六</h4>
+                        </div>
+                        <div class="points">
+                            <span class="points-value">720</span>
+                            <span class="points-label">积分</span>
+                        </div>
+                    </div>
+                    
+                    <!-- 排行榜项 5 -->
+                    <div class="leaderboard-item">
+                        <div class="rank">5</div>
+                        <div class="user-info">
+                            <div class="avatar">孙</div>
+                            <h4>孙七</h4>
+                        </div>
+                        <div class="points">
+                            <span class="points-value">650</span>
+                            <span class="points-label">积分</span>
+                        </div>
+                    </div>
+                    
+                    <!-- 排行榜项 6 -->
+                    <div class="leaderboard-item">
+                        <div class="rank">6</div>
+                        <div class="user-info">
+                            <div class="avatar">周</div>
+                            <h4>周八</h4>
+                        </div>
+                        <div class="points">
+                            <span class="points-value">580</span>
+                            <span class="points-label">积分</span>
+                        </div>
+                    </div>
+                    
+                    <!-- 排行榜项 7 -->
+                    <div class="leaderboard-item">
+                        <div class="rank">7</div>
+                        <div class="user-info">
+                            <div class="avatar">吴</div>
+                            <h4>吴九</h4>
+                        </div>
+                        <div class="points">
+                            <span class="points-value">520</span>
+                            <span class="points-label">积分</span>
+                        </div>
+                    </div>
+                    
+                    <!-- 排行榜项 8 -->
+                    <div class="leaderboard-item">
+                        <div class="rank">8</div>
+                        <div class="user-info">
+                            <div class="avatar">郑</div>
+                            <h4>郑十</h4>
+                        </div>
+                        <div class="points">
+                            <span class="points-value">480</span>
+                            <span class="points-label">积分</span>
+                        </div>
+                    </div>
+                    
+                    <!-- 排行榜项 9 -->
+                    <div class="leaderboard-item">
+                        <div class="rank">9</div>
+                        <div class="user-info">
+                            <div class="avatar">王</div>
+                            <h4>王十一</h4>
+                        </div>
+                        <div class="points">
+                            <span class="points-value">450</span>
+                            <span class="points-label">积分</span>
+                        </div>
+                    </div>
+                    
+                    <!-- 排行榜项 10 -->
+                    <div class="leaderboard-item">
+                        <div class="rank">10</div>
+                        <div class="user-info">
+                            <div class="avatar">陈</div>
+                            <h4>陈十二</h4>
+                        </div>
+                        <div class="points">
+                            <span class="points-value">420</span>
+                            <span class="points-label">积分</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="activity-tab">
+                <div class="leaderboard-list">
+                    <!-- 活跃度排行项 1 -->
+                    <div class="leaderboard-item top">
+                        <div class="rank">1</div>
+                        <div class="user-info">
+                            <div class="avatar">李</div>
+                            <h4>李四</h4>
+                        </div>
+                        <div class="points">
+                            <span class="points-value">98</span>
+                            <span class="points-label">活跃天数</span>
+                        </div>
+                        <div class="badge active">活跃之星</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="contribution-tab">
+                <div class="leaderboard-list">
+                    <!-- 贡献排行项 1 -->
+                    <div class="leaderboard-item top">
+                        <div class="rank">1</div>
+                        <div class="user-info">
+                            <div class="avatar">张</div>
+                            <h4>张三</h4>
+                        </div>
+                        <div class="points">
+                            <span class="points-value">45</span>
+                            <span class="points-label">发布</span>
+                        </div>
+                        <div class="badge contrib">贡献之王</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>关于八零心声</h3>
+                <p>八零心声是专为八零后打造的交流平台，在这里你可以分享你的故事，倾听他人的心声，找到志同道合的朋友。</p>
+            </div>
+            <div class="footer-section">
+                <h3>快速链接</h3>
+                <ul>
+                    <li><a href="index.html">首页</a></li>
+                    <li><a href="selected.html">精选内容</a></li>
+                    <li><a href="leaderboard.html">排行榜</a></li>
+                    <li><a href="notifications.html">消息中心</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>联系我们</h3>
+                <ul>
+                    <li>邮箱：contact@balingshengsheng.com</li>
+                    <li>微信：balingshengsheng</li>
+                    <li>QQ群：123456789</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 八零心声 | 八零后的专属交流平台</p>
+        </div>
+    </footer>
+    
+    <script src="js/bundle.js"></script>
+</body>
+</html>
